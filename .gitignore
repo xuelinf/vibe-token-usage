@@ -1,0 +1,25 @@
+.DS_Store
+
+# Node / Vite
+node_modules/
+.npm-cache/
+dist/
+*.log
+
+# SwiftPM / macOS build products
+.build/
+build/
+DerivedData/
+*.xcuserdata/
+
+# Packaged releases
+*.dmg
+*.dmg.sha256
+*.app
+
+# Local editor and environment files
+.idea/
+.vscode/
+.env
+.env.*
+
