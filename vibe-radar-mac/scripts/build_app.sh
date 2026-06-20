@@ -4,9 +4,10 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PROTOTYPE_DIR="$ROOT_DIR/../vibe-radar-prototype"
 APP_DIR="$ROOT_DIR/build/AI航行日记.app"
-EXECUTABLE="$ROOT_DIR/.build/arm64-apple-macosx/release/VibeRadar"
+SWIFT_BUILD_DIR="$ROOT_DIR/build/spm"
+EXECUTABLE="$SWIFT_BUILD_DIR/arm64-apple-macosx/release/VibeRadar"
 
-swift build -c release --product VibeRadar --package-path "$ROOT_DIR"
+swift build -c release --scratch-path "$SWIFT_BUILD_DIR" --product VibeRadar --package-path "$ROOT_DIR"
 
 if [[ ! -x "$EXECUTABLE" ]]; then
   echo "Missing release executable: $EXECUTABLE" >&2

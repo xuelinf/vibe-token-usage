@@ -379,6 +379,14 @@ func checkAppIdentityUsesChineseNameAndGeneratedIcon() throws {
     expect(FileManager.default.fileExists(atPath: root.appendingPathComponent("Resources/dmg-background.png").path), true, "DMG install background exists")
 }
 
+func checkPackagedAssetLoaderAvoidsBundleModuleAssertion() throws {
+    let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+    let sourceURL = root.appendingPathComponent("Sources/VibeRadarApp/VibeAssets.swift")
+    let source = try String(contentsOf: sourceURL, encoding: .utf8)
+
+    expect(source.contains("Bundle.module"), false, "packaged asset loader avoids Bundle.module assertion")
+}
+
 func checkDMGBackgroundMatchesFinderWindowSize() throws {
     let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
     let backgroundURL = root.appendingPathComponent("Resources/dmg-background.png")
@@ -407,6 +415,7 @@ do {
     checkPopoverLayoutUsesConfirmedPrototypeWidth()
     checkCalendarTooltipStaysInsideGridEdges()
     try checkAppIdentityUsesChineseNameAndGeneratedIcon()
+    try checkPackagedAssetLoaderAvoidsBundleModuleAssertion()
     try checkDMGBackgroundMatchesFinderWindowSize()
     print("VibeRadarCoreChecks passed")
 } catch {
